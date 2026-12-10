@@ -2,7 +2,7 @@
 import { test } from "@playwright/test";
 import path from "path";
 
-test.describe("Forms Actions", () => {
+test.describe("Forms Actions", { tag: "@github_actions" }, () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("https://tredgate.com/webtrain/registration.html");
   });
@@ -39,6 +39,10 @@ test.describe("Forms Actions", () => {
       import.meta.dirname,
       "../../../assets/upload_file.txt",
     );
+    /* 
+    ! Ve starších typescriptu, použijte:     
+    const filePath = path.resolve(__dirname, "../../../assets/upload_file.txt");
+    */
     // require("../../../assets/upload_file.txt"); // ? require slouží pouze proto, aby nám pomohl připravit cestu (napovídá), path.resolve nenapovídá a je v něm složitější cestu vytvořit.
     const fileChooserPromise = page.waitForEvent("filechooser"); // ? do const uložíme odkaz na listenara, abychom se po kliknutí na input type="file" mohli odkázat na výběr souboru
     // * Klikneme na tlačítko pro nahrání souboru (input type="file")
